@@ -44,6 +44,46 @@ class SircularList{
 
     }
 
+    deleteNode(key){
+
+        if (!this.head) {
+            return;
+        }
+
+        let current=this.head;
+        let prev=null;
+
+        if (current.data===key) {
+            
+            if (current.next ===this.head) {
+                this.head=null;
+                return;
+            }
+
+            let temp=this.head;
+            while (temp.next !==this.head) {
+                temp=temp.next;
+            }
+            temp.next=current.next;
+            this.head=current.next;
+            return;
+        }
+
+        do{
+            prev=current;
+            current=current.next;
+           
+            if (current.data===key) {
+                prev.next=current.next;
+                return;
+            }
+
+        }while(current !==this.head);
+        
+
+    }
+
+
     print(){
         let current=this.head;
         while (current) {
@@ -56,4 +96,5 @@ class SircularList{
 let data=new SircularList();
 data.insertData(10);
 data.insertData(20);
+data.deleteNode(20);
 data.print();
